@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twizzy Bet</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="container">
+    <div class="logo">
+        <h1>⚽ TWIZZY BET</h1>
+        <p>Premium Predictions</p>
+    </div>
+
+    <!-- PAGE YA MALIPO -->
+    <div id="paymentPage">
+        <div class="card payment-card">
+            <h3>💰 Lipa TSh 1,000</h3>
+            <p>Namba: <strong>+255 795 950 889</strong></p>
+            <input type="text" id="paymentRef" placeholder="Namba ya kumbukumbu">
+            <button class="btn" onclick="verifyPayment()">✅ Thibitisha</button>
+            <div id="paymentMsg" class="message"></div>
+        </div>
+    </div>
+
+    <!-- PAGE YA AUTH (Login/Register) -->
+    <div id="authPage" class="hidden">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+            <button class="tab-btn" onclick="switchTab('register')">Register</button>
+        </div>
+
+        <div id="loginForm">
+            <input type="text" id="loginPhone" placeholder="Namba ya simu">
+            <input type="password" id="loginPassword" placeholder="Nywila">
+            <button class="btn" onclick="loginUser()">🔓 Ingia</button>
+            <div id="loginMessage" class="message"></div>
+        </div>
+
+        <div id="registerForm" class="hidden">
+            <input type="text" id="regUsername" placeholder="Jina">
+            <input type="email" id="regEmail" placeholder="Email (hiari)">
+            <input type="text" id="regPhone" placeholder="Namba ya simu">
+            <input type="password" id="regPassword" placeholder="Nywila (4+)">
+            <div class="flex-row">
+                <button class="btn" onclick="sendOTP()">📨 Tuma OTP</button>
+                <input type="text" id="otpInput" placeholder="Weka OTP">
+                <button class="btn" onclick="verifyOTP()">✅ Thibitisha</button>
+            </div>
+            <div id="otpDisplay" class="hidden">OTP: <span id="otpCode"></span></div>
+            <button class="btn" onclick="registerUser()">📝 Jisajili</button>
+            <div id="registerMessage" class="message"></div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboardPage" class="hidden">
+        <h2>👋 Karibu, <span id="dashUsername"></span></h2>
+        <div id="dashBadge">🧑 User</div>
+
+        <div class="card"><h3>📅 Yesterday</h3><div id="yesterdayMatches"></div></div>
+        <div class="card"><h3>🔥 Today</h3><div id="todayMatches"></div></div>
+        <div class="card"><h3>📆 Tomorrow</h3><div id="tomorrowMatches"></div></div>
+
+        <div class="card">
+            <h3>📊 Utabiri wa Mechi</h3>
+            <div id="predictionList"></div>
+        </div>
+
+        <div id="adminForm" class="hidden">
+            <h4>✍️ Chapisha Utabiri</h4>
+            <input type="text" id="matchInput" placeholder="Mechi">
+            <select id="marketSelect">
+                <option>1X2</option><option>Over 2.5</option><option>Under 2.5</option>
+                <option>BTTS</option><option>Double Chance</option><option>Both Halves</option>
+            </select>
+            <select id="resultSelect">
+                <option>Home</option><option>Draw</option><option>Away</option>
+            </select>
+            <textarea id="predDesc" placeholder="Maelezo..."></textarea>
+            <button class="btn" onclick="addPrediction()">📤 Chapisha</button>
+            <div id="predMsg" class="message"></div>
+        </div>
+
+        <button class="btn btn-secondary" onclick="logoutUser()">🚪 Toka</button>
+    </div>
+
+    <div class="footer-slogan">&copy; 2026 <span>Twizzy Bet</span> • All right reserved</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
